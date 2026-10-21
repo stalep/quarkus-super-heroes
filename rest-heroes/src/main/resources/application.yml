@@ -30,12 +30,6 @@ quarkus:
       origins: "*"
     port: 8083
     test-port: 0
-  jackson:
-    serialization-inclusion: non-empty
-  rest:
-    jackson:
-      optimization:
-        enable-reflection-free-serializers: true
   swagger-ui:
     always-include: true
   openapi:
