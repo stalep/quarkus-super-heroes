@@ -49,7 +49,23 @@
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-rest-jackson</artifactId>
+      <artifactId>quarkus-rest</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.hyperfoil.tools</groupId>
+      <artifactId>jjq-quarkus</artifactId>
+      <version>0.2.4-SNAPSHOT</version>
+    </dependency>
+    <dependency>
+      <groupId>io.hyperfoil.tools</groupId>
+      <artifactId>jjq-mapper-jackson</artifactId>
+      <version>0.2.4-SNAPSHOT</version>
+    </dependency>
+    <dependency>
+      <groupId>io.hyperfoil.tools</groupId>
+      <artifactId>jjq-mapper-processor</artifactId>
+      <version>0.2.4-SNAPSHOT</version>
+      <scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
@@ -219,6 +235,11 @@
               <groupId>org.mapstruct</groupId>
               <artifactId>mapstruct-processor</artifactId>
               <version>${mapstruct.version}</version>
+            </path>
+            <path>
+              <groupId>io.hyperfoil.tools</groupId>
+              <artifactId>jjq-mapper-processor</artifactId>
+              <version>0.2.4-SNAPSHOT</version>
             </path>
           </annotationProcessorPaths>
         </configuration>

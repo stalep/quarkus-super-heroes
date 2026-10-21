@@ -282,6 +282,7 @@ paths:
 components:
   schemas:
     Hero:
+      x-class-extra-annotation: "@io.hyperfoil.tools.jjq.mapper.JqMapped"
       required:
       - name
       - level
@@ -307,6 +308,7 @@ components:
           type: string
     HeroPatch:
       description: Partial hero update - all fields are optional
+      x-class-extra-annotation: "@io.hyperfoil.tools.jjq.mapper.JqMapped"
       type: object
       properties:
         id:
