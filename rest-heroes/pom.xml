@@ -11,7 +11,6 @@
     <assertj.version>3.27.7</assertj.version>
     <compiler-plugin.version>3.16.0</compiler-plugin.version>
     <mapstruct.version>1.6.3</mapstruct.version>
-    <openapi-generator-server.version>2.24.0</openapi-generator-server.version>
     <maven.compiler.release>25</maven.compiler.release>
     <jacoco.version>0.8.16</jacoco.version>
     <junit5.tree.reporter.version>2.2.0</junit5.tree.reporter.version>
@@ -22,7 +21,7 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
     <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-    <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
+    <quarkus.platform.version>4.0.1</quarkus.platform.version>
     <quarkus.test.arg-line/>
     <surefire-plugin.version>3.6.0</surefire-plugin.version>
   </properties>
@@ -43,28 +42,23 @@
       <artifactId>quarkus-smallrye-openapi</artifactId>
     </dependency>
     <dependency>
-      <groupId>io.quarkiverse.openapi.generator</groupId>
-      <artifactId>quarkus-openapi-generator-server</artifactId>
-      <version>${openapi-generator-server.version}</version>
-    </dependency>
-    <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-rest</artifactId>
     </dependency>
     <dependency>
       <groupId>io.hyperfoil.tools</groupId>
       <artifactId>jjq-quarkus</artifactId>
-      <version>0.2.4-SNAPSHOT</version>
+      <version>0.2.5-SNAPSHOT</version>
     </dependency>
     <dependency>
       <groupId>io.hyperfoil.tools</groupId>
       <artifactId>jjq-mapper-jackson</artifactId>
-      <version>0.2.4-SNAPSHOT</version>
+      <version>0.2.5-SNAPSHOT</version>
     </dependency>
     <dependency>
       <groupId>io.hyperfoil.tools</groupId>
       <artifactId>jjq-mapper-processor</artifactId>
-      <version>0.2.4-SNAPSHOT</version>
+      <version>0.2.5-SNAPSHOT</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
@@ -103,23 +97,6 @@
     <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-container-image-docker</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-openshift</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-kubernetes</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-minikube</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkiverse.helm</groupId>
-      <artifactId>quarkus-helm</artifactId>
-      <version>${helm.version}</version>
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
@@ -239,7 +216,7 @@
             <path>
               <groupId>io.hyperfoil.tools</groupId>
               <artifactId>jjq-mapper-processor</artifactId>
-              <version>0.2.4-SNAPSHOT</version>
+              <version>0.2.5-SNAPSHOT</version>
             </path>
           </annotationProcessorPaths>
         </configuration>
