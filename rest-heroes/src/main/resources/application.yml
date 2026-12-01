@@ -3,6 +3,14 @@ quarkus:
     name: rest-heroes
   banner:
     path: banner.txt
+  datasource:
+    reactive:
+      url: postgresql://localhost:5433/heroes_database
+    username: superman
+    password: superman
+  hibernate-orm:
+    schema-management:
+      strategy: none
   log:
     level: INFO
     category:
@@ -30,23 +38,8 @@ quarkus:
       origins: "*"
     port: 8083
     test-port: 0
-  jackson:
-    serialization-inclusion: non-empty
-  rest:
-    jackson:
-      optimization:
-        enable-reflection-free-serializers: true
   swagger-ui:
     always-include: true
-  openapi:
-    generator:
-      server:
-        spec: openapi.yml
-        base-package: io.quarkus.sample.superheroes.hero.api
-        use: openapitools
-        use-bean-validation: true
-        use-builder: true
-        use-reactive: true
   container-image:
     builder: docker
     registry: quay.io

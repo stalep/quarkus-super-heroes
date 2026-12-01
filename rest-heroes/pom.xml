@@ -11,7 +11,6 @@
     <assertj.version>3.27.7</assertj.version>
     <compiler-plugin.version>3.16.0</compiler-plugin.version>
     <mapstruct.version>1.6.3</mapstruct.version>
-    <openapi-generator-server.version>2.24.0</openapi-generator-server.version>
     <maven.compiler.release>25</maven.compiler.release>
     <jacoco.version>0.8.16</jacoco.version>
     <junit5.tree.reporter.version>2.2.0</junit5.tree.reporter.version>
@@ -22,7 +21,7 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
     <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-    <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
+    <quarkus.platform.version>4.0.1</quarkus.platform.version>
     <quarkus.test.arg-line/>
     <surefire-plugin.version>3.6.0</surefire-plugin.version>
   </properties>
@@ -41,11 +40,6 @@
     <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-smallrye-openapi</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkiverse.openapi.generator</groupId>
-      <artifactId>quarkus-openapi-generator-server</artifactId>
-      <version>${openapi-generator-server.version}</version>
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
@@ -87,23 +81,6 @@
     <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-container-image-docker</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-openshift</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-kubernetes</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-minikube</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkiverse.helm</groupId>
-      <artifactId>quarkus-helm</artifactId>
-      <version>${helm.version}</version>
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
