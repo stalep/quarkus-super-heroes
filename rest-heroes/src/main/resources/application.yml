@@ -15,7 +15,7 @@ quarkus:
     level: INFO
     category:
       "io.quarkus.sample.superheroes":
-        level: DEBUG
+        level: INFO
     console:
       level: INFO
       darken: 1
