@@ -53,18 +53,32 @@ public class MockHeroService extends HeroService {
     Log.infof("MockHeroService seeded %d heroes", HERO_COUNT);
   }
 
+  // Seed with the real rest-heroes data (initialize-tables.sql exported as
+  // tab-separated values): 100 heroes, ~81 KB of JSON per response, powers
+  // averaging ~600 chars — the payload shape production deployments serve.
   private void seedHeroes() {
-    for (int i = 1; i <= HERO_COUNT; i++) {
-      var hero = new Hero();
-      hero.setId((long) i);
-      hero.setName(String.format("Hero %d", i));
-      hero.setOtherName(String.format("Hero %d alternative name", i));
-      hero.setLevel(i % 20 + 1);
-      hero.setPicture(String.format("https://example.com/hero-%d.jpg", i));
-      hero.setPowers(String.format("Power set %d for benchmarking", i));
-      heroes.put((long) i, hero);
+    try (var in = MockHeroService.class.getResourceAsStream("/rest-heroes-100.tsv");
+         var r = new java.io.BufferedReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))) {
+      long count = 0;
+      for (String line; (line = r.readLine()) != null; ) {
+        if (line.startsWith("#") || line.isBlank()) {
+          continue;
+        }
+        String[] f = line.split("\t", -1);
+        var hero = new Hero();
+        hero.setId(Long.parseLong(f[0]));
+        hero.setName(f[1]);
+        hero.setOtherName(f[2]);
+        hero.setLevel(Integer.parseInt(f[3]));
+        hero.setPicture(f[4]);
+        hero.setPowers(f[5]);
+        heroes.put(hero.getId(), hero);
+        count++;
+      }
+      idCounter.set(count);
+    } catch (Exception e) {
+      throw new RuntimeException("Failed to load rest-heroes-100.tsv", e);
     }
-    idCounter.set(HERO_COUNT);
   }
 
   @Override
